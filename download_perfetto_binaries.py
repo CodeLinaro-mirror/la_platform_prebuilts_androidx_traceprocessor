@@ -96,6 +96,9 @@ def download_and_extract_binaries(version, arch, arch_tag, root_dir):
                 print(f"Extracting {zip_member_path} from zip to {out_file_path}...")
                 with zip_ref.open(zip_member_path) as member_file, open(out_file_path, 'wb') as target_file:
                     shutil.copyfileobj(member_file, target_file)
+
+                # Ensure the binary is executable
+                os.chmod(out_file_path, 0o755)
     finally:
         if os.path.exists(temp_zip_path):
             os.remove(temp_zip_path)
